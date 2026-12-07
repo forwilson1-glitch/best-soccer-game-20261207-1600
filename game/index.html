@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lantern League — 5-a-side night football</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page-bg: #070D18;
+    --panel-bg: #0B1220;
+    --text: #F8FAFC;
+    --muted: #B6C2D2;
+    --accent: #FFB347;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page-bg); }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+  }
+  header { text-align: center; }
+  header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  header h1 span { color: var(--accent); }
+  header p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .stage {
+    background: var(--panel-bg);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  canvas { display: block; width: min(1280px, 96vw); height: auto; border-radius: 8px; }
+  footer { font-size: 14px; line-height: 1.5; color: var(--muted); text-align: center; }
+  footer b { color: var(--text); font-weight: 600; }
+  kbd {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lantern League <span>· 5-a-side night football</span></h1>
+  <p>Ember Foxes vs Harbor Herons — three minutes under the lanterns. Build the move, then finish it.</p>
+</header>
+<div class="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+</div>
+<footer>
+  <b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows &nbsp;·&nbsp;
+  <b>Sprint</b> <kbd>Shift</kbd> (drains stamina) &nbsp;·&nbsp;
+  <b>Pass</b> <kbd>Space</kbd> &nbsp;·&nbsp;
+  <b>Shoot</b> <kbd>X</kbd> &nbsp;·&nbsp;
+  <b>Directed pass</b> click the pitch &nbsp;·&nbsp;
+  <b>Restart</b> <kbd>R</kbd>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
